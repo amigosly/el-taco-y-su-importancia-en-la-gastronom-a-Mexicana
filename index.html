@@ -1,0 +1,848 @@
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Un homenaje editorial a la historia, ciencia y variedades del taco mexicano." />
+  <title>El Taco · Antropología Gastronómica Mexicana</title>
+
+  <!-- Tipografías editoriales distintivas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,400&family=Manrope:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* ============ TOKENS ============ */
+    :root {
+      --rojo: #8a1b1b;
+      --rojo-profundo: #5a0e0e;
+      --terracota: #c5482a;
+      --mostaza: #d99a2b;
+      --crema: #f5ecdc;
+      --crema-suave: #faf3e5;
+      --tinta: #1b1410;
+      --tinta-suave: #3a2a22;
+      --linea: #2a1d17;
+      --verde-nopal: #3e5c3a;
+
+      --fs-xxl: clamp(3rem, 8vw, 7.5rem);
+      --fs-xl: clamp(2.2rem, 5vw, 4rem);
+      --fs-lg: clamp(1.5rem, 2.5vw, 2rem);
+      --fs-md: 1.0625rem;
+      --fs-sm: 0.85rem;
+
+      --grano:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--crema);
+      color: var(--tinta);
+      font-family: "Manrope", system-ui, sans-serif;
+      font-size: var(--fs-md);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Textura grano global */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: var(--grano);
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 999;
+      mix-blend-mode: multiply;
+    }
+
+    ::selection { background: var(--rojo); color: var(--crema); }
+
+    /* ============ HERO ============ */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(20,10,6,0.55) 0%, rgba(20,10,6,0.85) 100%),
+        url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?q=80&w=1800&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      color: var(--crema);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 32px 6vw 64px;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Manrope", sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .hero-top .marca {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .hero-top .marca::before {
+      content: "";
+      width: 14px; height: 14px;
+      background: var(--mostaza);
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(217,154,43,0.25);
+    }
+
+    .hero-body {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      align-items: end;
+      gap: 40px;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1rem;
+      color: var(--mostaza);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .hero h1 {
+      font-family: "Fraunces", serif;
+      font-weight: 900;
+      font-size: var(--fs-xxl);
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      margin: 0 0 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 300;
+      color: var(--mostaza);
+    }
+
+    .hero-meta {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      opacity: 0.9;
+      max-width: 420px;
+      border-left: 2px solid var(--mostaza);
+      padding-left: 18px;
+    }
+
+    .hero-meta strong {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+      color: var(--crema);
+    }
+
+    .scroll-hint {
+      margin-top: 60px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .scroll-hint .line {
+      width: 48px; height: 1px;
+      background: var(--crema);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-hint .line::after {
+      content: "";
+      position: absolute;
+      left: -60%;
+      top: 0;
+      width: 60%;
+      height: 100%;
+      background: var(--mostaza);
+      animation: slide 2.4s infinite;
+    }
+
+    @keyframes slide {
+      0% { left: -60%; }
+      100% { left: 100%; }
+    }
+
+    /* ============ NAV ============ */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--tinta);
+      border-bottom: 1px solid rgba(245,236,220,0.08);
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    nav li {
+      position: relative;
+    }
+
+    nav li + li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 1px; height: 14px;
+      background: rgba(245,236,220,0.15);
+    }
+
+    nav a {
+      display: block;
+      padding: 22px 28px;
+      color: var(--crema);
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: color 0.3s ease, background 0.3s ease;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 12px;
+      width: 0;
+      height: 2px;
+      background: var(--mostaza);
+      transition: width 0.35s ease, left 0.35s ease;
+    }
+
+    nav a:hover {
+      color: var(--mostaza);
+    }
+
+    nav a:hover::after {
+      width: calc(100% - 56px);
+      left: 28px;
+    }
+
+    /* ============ LAYOUT ============ */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 6vw;
+    }
+
+    section {
+      padding: 120px 0;
+      position: relative;
+    }
+
+    section + section {
+      border-top: 1px solid rgba(27,20,16,0.12);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 60px;
+    }
+
+    .section-num {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--terracota);
+      opacity: 0.7;
+    }
+
+    h2 {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: var(--fs-xl);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--rojo-profundo);
+      margin: 0;
+    }
+
+    h2 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--terracota);
+    }
+
+    .section-intro {
+      max-width: 720px;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--tinta-suave);
+      margin-bottom: 20px;
+    }
+
+    .section-intro.first-letter::first-letter {
+      font-family: "Fraunces", serif;
+      font-weight: 900;
+      font-size: 4.2rem;
+      float: left;
+      line-height: 0.9;
+      padding: 6px 12px 0 0;
+      color: var(--rojo);
+    }
+
+    p { margin: 0 0 20px; }
+
+    /* ============ GRID TARJETAS ============ */
+    .grid-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .card {
+      background: var(--crema-suave);
+      border: 1px solid rgba(27,20,16,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  box-shadow 0.5s ease;
+      position: relative;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--terracota);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 2;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px -20px rgba(27,20,16,0.25);
+    }
+
+    .card:hover::before { transform: scaleX(1); }
+
+    .img-container {
+      height: 260px;
+      overflow: hidden;
+      position: relative;
+      background: var(--tinta);
+    }
+
+    .img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  filter 0.6s ease;
+      filter: saturate(1.05);
+    }
+
+    .card:hover .img-container img {
+      transform: scale(1.08);
+      filter: saturate(1.2);
+    }
+
+    .card-label {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      background: var(--tinta);
+      color: var(--mostaza);
+      padding: 6px 12px;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 32px 28px 36px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-body h3 {
+      font-family: "Fraunces", serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      line-height: 1.15;
+      margin: 0 0 16px;
+      color: var(--rojo-profundo);
+      letter-spacing: -0.01em;
+    }
+
+    .card-body p {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--tinta-suave);
+      margin: 0;
+    }
+
+    /* ============ CITA DESTACADA ============ */
+    .pull-quote {
+      margin: 80px auto;
+      max-width: 900px;
+      text-align: center;
+      position: relative;
+      padding: 60px 40px;
+    }
+
+    .pull-quote::before,
+    .pull-quote::after {
+      content: "";
+      position: absolute;
+      width: 60px;
+      height: 1px;
+      background: var(--terracota);
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .pull-quote::before { top: 0; }
+    .pull-quote::after { bottom: 0; }
+
+    .pull-quote p {
+      font-family: "Fraunces", serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1.3;
+      color: var(--rojo-profundo);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .pull-quote cite {
+      display: block;
+      margin-top: 24px;
+      font-family: "Manrope", sans-serif;
+      font-style: normal;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--tinta-suave);
+      font-weight: 600;
+    }
+
+    /* ============ FEATURE GRANDE (salsas) ============ */
+    .feature-card {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 0;
+      background: var(--tinta);
+      color: var(--crema);
+      overflow: hidden;
+      margin-top: 60px;
+      min-height: 480px;
+    }
+
+    .feature-card .img-container {
+      height: auto;
+      min-height: 480px;
+    }
+
+    .feature-card .card-body {
+      padding: 60px 50px;
+      justify-content: center;
+    }
+
+    .feature-card h3 {
+      color: var(--mostaza);
+      font-size: 2.2rem;
+      margin-bottom: 24px;
+    }
+
+    .feature-card p {
+      color: rgba(245,236,220,0.85);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      background: var(--tinta);
+      color: var(--crema);
+      padding: 100px 6vw 60px;
+      margin-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: "TACO";
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: "Fraunces", serif;
+      font-weight: 900;
+      font-size: clamp(8rem, 20vw, 18rem);
+      letter-spacing: -0.05em;
+      color: rgba(197,72,42,0.08);
+      pointer-events: none;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .footer-grid {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-grid h4 {
+      font-family: "Fraunces", serif;
+      font-weight: 500;
+      font-size: 1.3rem;
+      color: var(--mostaza);
+      margin: 0 0 16px;
+      font-style: italic;
+    }
+
+    .footer-grid p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      line-height: 1.6;
+    }
+
+    .footer-bottom {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 30px;
+      border-top: 1px solid rgba(245,236,220,0.12);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+
+    /* ============ ANIMACIONES ON-SCROLL ============ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
+                  transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 900px) {
+      .hero-body { grid-template-columns: 1fr; }
+      .feature-card { grid-template-columns: 1fr; }
+      .feature-card .img-container { min-height: 320px; }
+      .feature-card .card-body { padding: 40px 30px; }
+      .section-head { grid-template-columns: 1fr; gap: 16px; }
+      .section-num { font-size: 3rem; }
+      nav a { padding: 18px 16px; font-size: 0.65rem; letter-spacing: 0.2em; }
+      section { padding: 80px 0; }
+    }
+
+    @media (max-width: 560px) {
+      .hero { padding: 24px 5vw 40px; }
+      .section-intro.first-letter::first-letter { font-size: 3.2rem; }
+      nav li + li::before { display: none; }
+      nav a { padding: 14px 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <
+    <div></div>
+  </div>
+
+  <div class="hero-body">
+    <div>
+      <span class="eyebrow"></span>
+      <h1>El Taco,<br/><em>y su</em> importancia<br/>en la gastronomia</h1>
+    </div>
+    <div class="hero-meta">
+      <strong>Lectura de largo aliento</strong>
+      De la milpa prehispánica al trompo libanés: cómo una tortilla doblada se convirtió en el lenguaje común de todo un país.
+      <div class="scroll-hint">
+        <span class="line"></span>
+        <span>Desplazar</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#historia">01 · Historia</a></li>
+    <li><a href="#anatomia">02 · Anatomía</a></li>
+    <li><a href="#variedades">03 · Variedades</a></li>
+    <li><a href="#salsas">04 · Salsas</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- ============ HISTORIA ============ -->
+  <section id="historia">
+    <div class="section-head reveal">
+      <div class="section-num">01</div>
+      <h2>Un legado <em>milenario</em></h2>
+    </div>
+
+    <p class="section-intro first-letter reveal">
+      El taco no es un invento moderno, sino una herencia biológica y cultural que define al mexicano. Su historia comienza con la domesticación del maíz hace más de siete mil años. En el México prehispánico, la tortilla cumplía una doble función: era el plato que sostenía el alimento y la cuchara que lo llevaba a la boca. Crónicas españolas del siglo XVI relatan banquetes organizados por Moctezuma donde se servían tortillas calientes acompañadas de diversos guisos de pescado, carnes de caza y hierbas frescas.
+    </p>
+
+    <p class="reveal">
+      Con la llegada de los españoles, el taco vivió su primera gran transformación. La introducción del cerdo y el ganado vacuno permitió la creación de las carnitas y el asado, fusionando técnicas de confitado europeo con el maíz mesoamericano. Esta mezcla de dos mundos es lo que hoy conocemos como <em>mestizaje culinario</em>.
+    </p>
+
+    <div class="grid-info">
+      <article class="card reveal reveal-delay-1">
+        <div class="img-container">
+          <span class="card-label">Técnica</span>
+          <img src="https://images.unsplash.com/photo-1606850246029-dd00bd451694?q=80&w=1000&auto=format&fit=crop" alt="Tortillas de maíz recién hechas a mano" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3>La nixtamalización</h3>
+          <p>Este proceso ancestral consiste en cocer el maíz con agua y cal. No solo permite que la masa sea flexible para formar tortillas, sino que libera la vitamina B3 y aminoácidos esenciales, convirtiendo al taco en una base nutricional completa para la población mexicana desde hace milenios.</p>
+        </div>
+      </article>
+
+      <article class="card reveal reveal-delay-2">
+        <div class="img-container">
+          <span class="card-label">Cultura</span>
+          <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?q=80&w=1000&auto=format&fit=crop" alt="Tradición en la mesa mexicana" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3>Identidad democrática</h3>
+          <p>En México, el taco es el gran ecualizador social. En una taquería coinciden personas de todos los estratos sociales, unidos por el ritual del taqueo. Es un platillo que se disfruta tanto en una banqueta de la calle como en el restaurante más sofisticado de la capital.</p>
+        </div>
+      </article>
+    </div>
+
+    <blockquote class="pull-quote reveal">
+      <p>"Dime qué taco comes y te diré de qué región del alma mexicana vienes."</p>
+      <cite>— Proverbio de la cocina popular</cite>
+    </blockquote>
+  </section>
+
+  <!-- ============ ANATOMÍA ============ -->
+  <section id="anatomia">
+    <div class="section-head reveal">
+      <div class="section-num">02</div>
+      <h2>La ciencia y <em>anatomía</em> del taco</h2>
+    </div>
+
+    <p class="section-intro reveal">
+      Para que un taco sea considerado "perfecto", debe existir un equilibrio casi arquitectónico entre sus componentes. No basta con poner comida sobre una tortilla; se requiere un orden lógico para evitar que la estructura colapse y para potenciar cada sabor.
+    </p>
+
+    <div class="grid-info">
+      <article class="card reveal reveal-delay-1">
+        <div class="img-container">
+          <span class="card-label">Estructura</span>
+          <img src="https://images.unsplash.com/photo-1613514785940-daed07799d9b?q=80&w=1000&auto=format&fit=crop" alt="Taco artesanal detallado" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3>La base y el cuerpo</h3>
+          <p>La tortilla debe servirse a la temperatura exacta: si está fría se rompe, si está demasiado caliente se aguada. El relleno, ya sea carne picada, guisada o vegetales, debe tener la humedad justa para que el jugo se integre a la masa del maíz sin deshacerla antes del primer bocado.</p>
+        </div>
+      </article>
+
+      <article class="card reveal reveal-delay-2">
+        <div class="img-container">
+          <span class="card-label">Frescura</span>
+          <img src="https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?q=80&w=1000&auto=format&fit=crop" alt="Cebolla, cilantro y limón picados" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3>El jardín y la acidez</h3>
+          <p>Se le llama "jardín" a la mezcla de cebolla y cilantro. Estos no son adornos; la cebolla aporta crocancia y el cilantro frescura herbal. El limón, por su parte, no solo sazona: su acidez ayuda a descomponer las grasas de la carne, limpiando el paladar para el siguiente bocado.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ VARIEDADES ============ -->
+  <section id="variedades">
+    <div class="section-head reveal">
+      <div class="section-num">03</div>
+      <h2>El atlas del <em>sabor</em></h2>
+    </div>
+
+    <p class="section-intro reveal">
+      Cada región de México ha adaptado el taco a su clima e historia. En el norte, las llanuras ganaderas favorecieron el uso del trigo para tortillas de harina y cortes de res al carbón. En el centro, los guisos complejos y el cerdo dominan la escena. En el sur y las costas, el achiote y los productos marinos dictan la pauta.
+    </p>
+
+    <div class="grid-info">
+      <article class="card reveal reveal-delay-1">
+        <div class="img-container">
+          <span class="card-label">CDMX</span>
+          <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?q=80&w=1000&auto=format&fit=crop" alt="Tacos al pastor servidos con piña" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3>Al pastor: influencia libanesa</h3>
+          <p>A mediados del siglo XX, inmigrantes libaneses llegaron a México trayendo el shawarma. Los taqueros mexicanos sustituyeron el cordero por cerdo, lo marinaron en adobo de chiles y achiote, y coronaron el trompo con una piña. Así nació el taco más icónico de la Ciudad de México.</p>
+        </div>
+      </article>
+
+      <article class="card reveal reveal-delay-2">
+        <div class="img-container">
+          <span class="card-label">Norte</span>
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000&auto=format&fit=crop" alt="Carne asada al carbón" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3>Carne asada: orgullo norteño</h3>
+          <p>En estados como Sonora o Nuevo León, el taco de asada es una religión. Se utiliza carbón de leña de mezquite para ahumar la carne, que se sirve picada en tortillas de harina hechas a mano, acompañadas de guacamole y cebollas asadas.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SALSAS ============ -->
+  <section id="salsas">
+    <div class="section-head reveal">
+      <div class="section-num">04</div>
+      <h2>El alma <em>líquida</em></h2>
+    </div>
+
+    <p class="section-intro reveal">
+      En México se dice que "el taco es tan bueno como su salsa". La salsa no es un accesorio, es el ingrediente final que amalgama todo lo anterior. Existen dos grandes vertientes: las salsas crudas, que aportan frescura y viveza, y las salsas cocidas o fritas, que ofrecen profundidad y notas ahumadas.
+    </p>
+
+    <article class="card feature-card reveal">
+      <div class="img-container">
+        <span class="card-label">Ritual</span>
+        <img src="https://images.unsplash.com/photo-1582169296194-e4d644c48063?q=80&w=1400&auto=format&fit=crop" alt="Molcajete de piedra volcánica con salsa" loading="lazy" />
+      </div>
+      <div class="card-body">
+        <h3>El ritual del molcajete</h3>
+        <p>La técnica más antigua es el martajado en molcajete, mortero de piedra volcánica. Al no licuar completamente los ingredientes, se conservan trozos de chile y tomate que estallan de sabor en la boca.</p>
+        <p>Desde la clásica salsa verde de tomatillo hasta la roja de chiles secos y ajo, la salsa es la que dicta el carácter picante y la personalidad final de la experiencia gastronómica. El molcajete, heredado sin cambios desde épocas prehispánicas, sigue siendo el corazón rítmico de cualquier cocina mexicana que se respete.</p>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>El taco y su importancia en la gastronomia</h4>
+      
+    </div>
+    <div>
+     
+    </div>
+    <div>
+      <h4>Créditos</h4>
+      <p>Santiago Varillas Silva </p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+   
+   
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
+```
+
